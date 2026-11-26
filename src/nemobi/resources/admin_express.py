@@ -32,7 +32,7 @@ def read_admin_express():
             gpkg_file = selected_files[0]
             # Create a temporary directory and extract the selected file within it.
             with tempfile.TemporaryDirectory() as tmpdir:
-                logger.debug(f"Extracting ADMIN EXPRESS data to `{tmpdir}`")
+                logger.trace(f"Extracting ADMIN EXPRESS data to `{tmpdir}`")
                 archive.extract(path=tmpdir, targets=[gpkg_file])
                 communes = gpd.read_file(
                     os.path.join(tmpdir, gpkg_file),
@@ -81,7 +81,7 @@ def find_insee(lf: pl.LazyFrame, prefix: str, id_col: str):
     lng_col = f"{prefix}_lng"
     lat_col = f"{prefix}_lat"
     gdf = load_insee_geometries()
-    logger.debug(f'Assigning INSEE municipality from coordinates for "{prefix}"')
+    logger.trace(f'Assigning INSEE municipality from coordinates for "{prefix}"')
     xy: pl.DataFrame = lf.select(id_col, lng_col, lat_col).collect()
     points = gpd.GeoDataFrame(
         data=xy[id_col].to_pandas(),

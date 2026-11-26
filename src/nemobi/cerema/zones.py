@@ -185,7 +185,7 @@ class ZonesReader(CeremaReader):
             return
         gdfs = list()
         for filename in filter(None, filenames):
-            logger.debug(f"Reading special locations from `{filename}`")
+            logger.trace(f"Reading special locations from `{filename}`")
             gdf = self.process_special_locations(filename)
             if gdf is not None:
                 gdfs.append(gdf)
@@ -240,7 +240,7 @@ class ZonesReader(CeremaReader):
             return
         gdfs = list()
         for filename in filter(None, filenames):
-            logger.debug(f"Reading detailed zones from `{filename}`")
+            logger.trace(f"Reading detailed zones from `{filename}`")
             gdf = self.process_detailed_zones(filename)
             if gdf is not None:
                 gdfs.append(gdf)
@@ -285,7 +285,7 @@ class ZonesReader(CeremaReader):
             return
         gdfs = list()
         for filename in filter(None, filenames):
-            logger.debug(f"Reading draw zones from `{filename}`")
+            logger.trace(f"Reading draw zones from `{filename}`")
             gdf = self.process_draw_zones(filename)
             if gdf is not None:
                 gdfs.append(gdf)
@@ -323,7 +323,7 @@ class ZonesReader(CeremaReader):
         zfs = list()
         gts = list()
         for filename in filter(None, filenames):
-            logger.debug(f"Reading special locations and detailed zones from `{filename}`")
+            logger.trace(f"Reading special locations and detailed zones from `{filename}`")
             zf, gt = self.process_special_locations_and_detailed_zones(filename)
             if zf is not None:
                 zfs.append(zf)

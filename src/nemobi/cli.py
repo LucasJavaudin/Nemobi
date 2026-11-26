@@ -8,9 +8,6 @@ from .logger import setup
 from .main import bulk_standardize, standardize
 from .resources import clear_cache
 
-# Initialize logging (only when Nemobi is used as a command-line tool).
-setup()
-
 
 def clear_cache_callback(value: bool):
     if value:
@@ -99,5 +96,7 @@ app = typer.Typer()
 app.command()(standardizer)
 
 
-if __name__ == "__main__":
+def main():
+    # Initialize logging (only when Nemobi is used as a command-line tool).
+    setup()
     app()

@@ -171,7 +171,7 @@ def tmp_download(url):
         logger.debug(f"Requesting url: {url}")
         response = requests.get(url, stream=True)
         response.raise_for_status()
-        logger.debug(f"Saving returned data to file `{tmp_file.name}`")
+        logger.trace(f"Saving returned data to file `{tmp_file.name}`")
         with tqdm(
             total=int(response.headers.get("content-length", 0)),
             desc="Download",
@@ -186,10 +186,10 @@ def tmp_download(url):
             yield tmp_file.name
         finally:
             try:
-                logger.debug(f"Removing temporary file `{tmp_file.name}`")
+                logger.trace(f"Removing temporary file `{tmp_file.name}`")
                 os.remove(tmp_file.name)
             except OSError as e:
-                logger.debug(f"Removing temporary file `{tmp_file.name}` failed:\n{e}")
+                logger.trace(f"Removing temporary file `{tmp_file.name}` failed:\n{e}")
                 pass
 
 

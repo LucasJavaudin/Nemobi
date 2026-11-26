@@ -53,7 +53,7 @@ def clean(
         ("cars", cars, CAR_SCHEMA),
         ("motorcycles", motorcycles, MOTORCYCLE_SCHEMA),
     ):
-        logger.debug(f"Collecting {name}")
+        logger.trace(f"Collecting {name}")
         # `short_name` is the name without the "s"
         short_name = name[:-1]
         existing_columns = lf.collect_schema().names()

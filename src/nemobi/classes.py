@@ -65,34 +65,34 @@ class SurveyData:
         elif os.listdir(output_directory):
             # Directory is not empty.
             logger.warning("Output directory is not empty, some data might be erased")
-        logger.debug("Saving households")
+        logger.trace("Saving households")
         self.households.write_parquet(output_directory / Path("households.parquet"))
         if not self.cars.is_empty():
-            logger.debug("Saving cars")
+            logger.trace("Saving cars")
             self.cars.write_parquet(output_directory / Path("cars.parquet"))
         if not self.motorcycles.is_empty():
-            logger.debug("Saving motorcycles")
+            logger.trace("Saving motorcycles")
             self.motorcycles.write_parquet(output_directory / Path("motorcycles.parquet"))
-        logger.debug("Saving persons")
+        logger.trace("Saving persons")
         self.persons.write_parquet(output_directory / Path("persons.parquet"))
-        logger.debug("Saving trips")
+        logger.trace("Saving trips")
         self.trips.write_parquet(output_directory / Path("trips.parquet"))
         if not self.legs.is_empty():
-            logger.debug("Saving legs")
+            logger.trace("Saving legs")
             self.legs.write_parquet(output_directory / Path("legs.parquet"))
         if self.special_locations is not None:
-            logger.debug("Saving special locations")
+            logger.trace("Saving special locations")
             self.special_locations.to_parquet(
                 output_directory / Path("special_locations.geo.parquet")
             )
         if self.detailed_zones is not None:
-            logger.debug("Saving detailed zones")
+            logger.trace("Saving detailed zones")
             self.detailed_zones.to_parquet(output_directory / Path("detailed_zones.geo.parquet"))
         if self.draw_zones is not None:
-            logger.debug("Saving draw zones")
+            logger.trace("Saving draw zones")
             self.draw_zones.to_parquet(output_directory / Path("draw_zones.geo.parquet"))
         with open(output_directory / Path("metadata.json"), "w") as f:
-            logger.debug("Saving metadata")
+            logger.trace("Saving metadata")
             json.dump(self.metadata, f, indent=2)
         logger.success(f"Standardized survey successfully saved to `{output_directory}`")
 
@@ -179,7 +179,7 @@ class SurveyDataReader:
     def metadata(self) -> dict:
         if self._metadata is None:
             filename = os.path.join(self.directory, "metadata.json")
-            logger.debug(f"Reading metadata from `{filename}`")
+            logger.trace(f"Reading metadata from `{filename}`")
             self._metadata = json.load(open(filename))
         return self._metadata
 
@@ -187,7 +187,7 @@ class SurveyDataReader:
     def households(self) -> pl.DataFrame:
         if self._households is None:
             filename = os.path.join(self.directory, "households.parquet")
-            logger.debug(f"Reading households from `{filename}`")
+            logger.trace(f"Reading households from `{filename}`")
             self._households = pl.read_parquet(filename)
         return self._households
 
@@ -196,7 +196,7 @@ class SurveyDataReader:
         if self._cars is None:
             filename = os.path.join(self.directory, "cars.parquet")
             if os.path.isfile(filename):
-                logger.debug(f"Reading cars from `{filename}`")
+                logger.trace(f"Reading cars from `{filename}`")
                 self._cars = pl.read_parquet(filename)
             else:
                 self._cars = pl.DataFrame()
@@ -207,7 +207,7 @@ class SurveyDataReader:
         if self._motorcycles is None:
             filename = os.path.join(self.directory, "motorcycles.parquet")
             if os.path.isfile(filename):
-                logger.debug(f"Reading motorcycles from `{filename}`")
+                logger.trace(f"Reading motorcycles from `{filename}`")
                 self._motorcycles = pl.read_parquet(filename)
             else:
                 self._motorcycles = pl.DataFrame()
@@ -217,7 +217,7 @@ class SurveyDataReader:
     def persons(self) -> pl.DataFrame:
         if self._persons is None:
             filename = os.path.join(self.directory, "persons.parquet")
-            logger.debug(f"Reading persons from `{filename}`")
+            logger.trace(f"Reading persons from `{filename}`")
             self._persons = pl.read_parquet(filename)
         return self._persons
 
@@ -225,7 +225,7 @@ class SurveyDataReader:
     def trips(self) -> pl.DataFrame:
         if self._trips is None:
             filename = os.path.join(self.directory, "trips.parquet")
-            logger.debug(f"Reading trips from `{filename}`")
+            logger.trace(f"Reading trips from `{filename}`")
             self._trips = pl.read_parquet(filename)
         return self._trips
 
@@ -234,7 +234,7 @@ class SurveyDataReader:
         if self._legs is None:
             filename = os.path.join(self.directory, "legs.parquet")
             if os.path.isfile(filename):
-                logger.debug(f"Reading legs from `{filename}`")
+                logger.trace(f"Reading legs from `{filename}`")
                 self._legs = pl.read_parquet(filename)
             else:
                 self._legs = pl.DataFrame()
@@ -245,7 +245,7 @@ class SurveyDataReader:
         if self._special_locations is None:
             filename = os.path.join(self.directory, "special_locations.geo.parquet")
             if os.path.isfile(filename):
-                logger.debug(f"Reading special locations from `{filename}`")
+                logger.trace(f"Reading special locations from `{filename}`")
                 self._special_locations = gpd.read_parquet(filename)
         return self._special_locations
 
@@ -254,7 +254,7 @@ class SurveyDataReader:
         if self._detailed_zones is None:
             filename = os.path.join(self.directory, "detailed_zones.geo.parquet")
             if os.path.isfile(filename):
-                logger.debug(f"Reading detailed zones from `{filename}`")
+                logger.trace(f"Reading detailed zones from `{filename}`")
                 self._detailed_zones = gpd.read_parquet(filename)
         return self._detailed_zones
 
@@ -263,7 +263,7 @@ class SurveyDataReader:
         if self._draw_zones is None:
             filename = os.path.join(self.directory, "draw_zones.geo.parquet")
             if os.path.isfile(filename):
-                logger.debug(f"Reading draw zones from `{filename}`")
+                logger.trace(f"Reading draw zones from `{filename}`")
                 self._draw_zones = gpd.read_parquet(filename)
         return self._draw_zones
 
@@ -289,15 +289,15 @@ def iter_many(directory: str):
     for name in os.listdir(directory):
         item = os.path.join(directory, name)
         if not os.path.isdir(item):
-            logger.debug(f"Skipping non-directory: `{item}`")
+            logger.trace(f"Skipping non-directory: `{item}`")
             continue
         if not is_valid_nemobi_dir(item):
             # The current item is a directory but does not contain valid Nemobi data.
             # We go recursively to read Nemobi directories within that directory (if any).
-            logger.debug(f"Recursively reading data from `{item}`")
+            logger.trace(f"Recursively reading data from `{item}`")
             yield from iter_many(item)
             continue
-        logger.debug(f"Found a valid Nemobi directory at `{item}`")
+        logger.trace(f"Found a valid Nemobi directory at `{item}`")
         data = SurveyDataReader(item)
         yield data
 

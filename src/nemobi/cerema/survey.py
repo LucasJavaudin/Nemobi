@@ -442,7 +442,7 @@ def identify_zf_gt_system(
 
 
 def generate_draw_zones_from_detailed_zones(detailed_zones: gpd.GeoDataFrame):
-    logger.debug("Inferring draw zones from detailed zones")
+    logger.trace("Inferring draw zones from detailed zones")
     draw_zones = detailed_zones[["draw_zone_id", "geometry"]].dissolve(
         "draw_zone_id", as_index=False
     )
