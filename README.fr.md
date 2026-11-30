@@ -97,7 +97,9 @@ Ces fichiers Parquet peuvent ensuite être analysés avec, par exemple, les libr
 🔎 Consultez le [Guide utilisateur](https://nemobi.lucasjavaudin.com/howto.html) pour plus
 de détails.
 
-📌 **Citation**
+---
+
+## Citation
 
 Si vous utiliser Nemobi dans une publication ou un projet, merci de citer l'outil comme
 suit :
@@ -105,7 +107,6 @@ suit :
 Javaudin, L. (2025). Nemobi. Zenodo. https://doi.org/10.5281/zenodo.17710203
 ```
 Un fichier [CITATION.bib](CITATION.bib) est également disponible.
-
 
 ---
 

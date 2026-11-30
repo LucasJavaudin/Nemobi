@@ -135,7 +135,9 @@ nemobi.standardize(
 
 For more, check the [User Guide](https://nemobi.lucasjavaudin.com/howto.html).
 
-**Citing Nemobi**
+---
+
+## Citing Nemobi
 
 If you use Nemobi in a publication or project, please include the following citation:
 ```

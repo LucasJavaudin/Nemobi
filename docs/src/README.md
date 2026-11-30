@@ -110,7 +110,9 @@ nemobi.standardize(
 
 For more, check the [User Guide](howto.html).
 
-**Citing Nemobi**
+---
+
+## Citing Nemobi
 
 If you use Nemobi in a publication or project, please include the following citation:
 ```
