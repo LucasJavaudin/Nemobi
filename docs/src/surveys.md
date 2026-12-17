@@ -111,7 +111,7 @@ Tested surveys:
 
 - Alençon 2018
 - Angers 2022
-- Angoulême 2023  **New**
+- Angoulême 2023
 - Besançon 2018
 - Bordeaux 2021
 - Bouzonville 2019
@@ -123,9 +123,9 @@ Tested surveys:
 - Grenoble 2020
 - Lannion 2022
 - Le Havre 2018
-- Lens / Artois 2023  **New**
+- Lens / Artois 2023
 - Marseille 2020
-- Nevers 2023  **New**
+- Nevers 2023
 - Nice 2023
 - Pointe-à-Pitre 2021
 - Poitiers 2018
@@ -134,10 +134,11 @@ Tested surveys:
 - Sables d'Olonne 2021
 - Saint-Étienne 2021
 - Strasbourg 2024
+- Toulon 2022  **New**
 - Toulouse 2023
 - Tours 2019
 - Valenciennes 2019
-- Vannes 2023  **New**
+- Vannes 2023
 - Vendée 2020
 
 Notes:
