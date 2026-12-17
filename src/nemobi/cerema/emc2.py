@@ -49,7 +49,7 @@ class EMC2Reader(CeremaStandardizer):
             return "Unknown"
 
     def gt_id_columns(self):
-        return ["zf_160", "zf_fusion", "codegt", "zf", "num_gt"]
+        return ["zf_160", "zf_fusion", "codegt", "zf", "num_gt", "id"]
 
     def zf_id_from_gt_columns(self):
         return ["zfrat_f", "num_zf_rat", "cd_zf", "num_zf_19", "zf_rattach", "zfrat", "zf_rat"]
@@ -66,7 +66,7 @@ class EMC2Reader(CeremaStandardizer):
         return ["zf_fusion", "zf_160", "zf", "num_zf"]
 
     def zf_name_columns(self):
-        return ["zf_nom", "nom_zf", "lib_zf", "libelle", "rem", "nom"]
+        return ["zf_nom", "nom_zf", "lib_zf", "libelle", "rem", "nom", "nom_zone"]
 
     def dtir_id_columns(self):
         return ["dtir_160", "codsect", "ztir", "num_dtir_f", "num_dtir", "dtir"]
@@ -101,9 +101,10 @@ class EMC2Reader(CeremaStandardizer):
                         break
 
     def select_zf_column(self, gdf: gpd.GeoDataFrame):
-        # For Angers 2022, three trailing zeros need to be added to the ZF id column.
-        if "COD_ZF" in gdf.columns:
-            gdf["detailed_zone_id"] = gdf["COD_ZF"] + "000"
+        # For Angers and Toulon 2022, three trailing zeros need to be added to the ZF id column.
+        for zf_col in ("COD_ZF", "num_zf07"):
+            if zf_col in gdf.columns:
+                gdf["detailed_zone_id"] = gdf[zf_col] + "000"
         # Normal case. Find the ZF id column by name.
         super().select_zf_column(gdf)
 

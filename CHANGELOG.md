@@ -4,6 +4,7 @@
 
 - Replaced some DEBUG logs with TRACE to make Nemobi less verbose when used without configuring
   loguru.
+- Update column names to read EMC² spatial data for Toulon 2022.
 
 ## [2.0.0] - 2026-11-19
 
