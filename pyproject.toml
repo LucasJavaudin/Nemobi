@@ -6,7 +6,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "nemobi"
-version = "2.0.0"
+version = "2.1.0"
 description = "Nemobi (Normalisation des enquêtes mobilités): a tool to standardize French mobility survey datasets (EMC², EGT, EMP, etc.) into a unified format."
 readme = "README.md"
 authors = [{ name = "Lucas Javaudin", email = "lucas@lucasjavaudin.com" }]

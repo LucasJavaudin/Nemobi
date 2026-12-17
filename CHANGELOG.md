@@ -2,6 +2,8 @@
 
 ## [Unreleased]
 
+## [2.1.0] - 2026-12-17
+
 - Replaced some DEBUG logs with TRACE to make Nemobi less verbose when used without configuring
   loguru.
 - Update column names to read EMC² spatial data for Toulon 2022.
@@ -104,7 +106,8 @@
 - Update INSEE data for 2026.
 - Add ruff configuration to `pyproject.toml`.
 
-[unreleased]: https://github.com/Metropolis2/Metropolis-Core/compare/2.0.0...HEAD
+[unreleased]: https://github.com/Metropolis2/Metropolis-Core/compare/2.1.0...HEAD
+[2.1.0]: https://github.com/MobiSurvStd/MobiSurvStd/releases/tag/2.1.0
 [2.0.0]: https://github.com/MobiSurvStd/MobiSurvStd/releases/tag/2.0.0
 [1.6.0]: https://github.com/MobiSurvStd/MobiSurvStd/releases/tag/1.6.0
 [1.5.0]: https://github.com/MobiSurvStd/MobiSurvStd/releases/tag/1.5.0
